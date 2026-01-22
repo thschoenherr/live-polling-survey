@@ -1,0 +1,38 @@
+{
+    "name": "live-polling-survey/app",
+    "description": "Live-Polling Survey-Webtool für interaktive Umfragen während Präsentationen",
+    "type": "project",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Live-Polling Survey Team"
+        }
+    ],
+    "require": {
+        "php": ">=8.0"
+    },
+    "require-dev": {
+        "antecedent/patchwork": "^2.1",
+        "giorgiosironi/eris": "^1.0",
+        "phpunit/phpunit": "^9.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "LivePollingSurvey\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "LivePollingSurvey\\Tests\\": "tests/"
+        }
+    },
+    "config": {
+        "optimize-autoloader": true,
+        "sort-packages": true
+    },
+    "scripts": {
+        "test": "phpunit",
+        "test-coverage": "phpunit --coverage-html coverage",
+        "serve": "php -S localhost:8000 -t public/"
+    }
+}

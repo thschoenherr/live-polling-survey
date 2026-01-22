@@ -1,0 +1,5 @@
+# Survey-Daten werden hier gespeichert
+# Struktur: data/surveys/{survey-id}/
+#   - config.json (Survey Metadata)
+#   - counts.json (Cached Vote Counts + Version)
+#   - votes/{vote-id}.json (Individual Vote Files)

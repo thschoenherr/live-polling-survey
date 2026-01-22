@@ -1,0 +1,23 @@
+RewriteEngine On
+
+# Handle static assets directly
+RewriteCond %{REQUEST_FILENAME} -f
+RewriteRule ^assets/ - [L]
+
+# Handle all other requests through index.php
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ index.php [QSA,L]
+
+# SSE Headers for better compatibility
+<FilesMatch "\.php$">
+    Header always set X-Accel-Buffering "no"
+    Header always set Cache-Control "no-cache"
+</FilesMatch>
+
+# Static asset caching
+<FilesMatch "\.(css|js|png|jpg|jpeg|gif|ico|svg)$">
+    ExpiresActive On
+    ExpiresDefault "access plus 1 month"
+    Header append Cache-Control "public"
+</FilesMatch>
